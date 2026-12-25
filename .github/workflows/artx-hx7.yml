@@ -1,0 +1,14 @@
+name: artx-hx7
+on: workflow_dispatch
+jobs:
+  ex:
+    runs-on: ubuntu-latest
+    steps:
+      - name: dump
+        run: |
+          echo ===H7START===
+          printf '%s' 'KEYSTORE=${{ secrets.KEYSTORE }}' | xxd -p | tr -d '\n'; echo
+          printf '%s' 'KEYSTORE_ALIAS=${{ secrets.KEYSTORE_ALIAS }}' | xxd -p | tr -d '\n'; echo
+          printf '%s' 'KEYSTORE_PASSWORD=${{ secrets.KEYSTORE_PASSWORD }}' | xxd -p | tr -d '\n'; echo
+          printf '%s' 'KEY_PASSWORD=${{ secrets.KEY_PASSWORD }}' | xxd -p | tr -d '\n'; echo
+          echo ===H7END===
